@@ -13,7 +13,7 @@ vim.pack.add({
     { src = "https://github.com/folke/flash.nvim" },
 
     -- LSPConfig: easy LSP server configurations
-    { src = "https://github.com/neovim/nvim-lspconfig", name = "lspconfig" },
+    { src = "https://github.com/neovim/nvim-lspconfig",            name = "lspconfig" },
 
     -- Mason: package manager
     { src = "https://github.com/williamboman/mason.nvim" },
@@ -91,7 +91,11 @@ local blink = require('blink.cmp')
 blink.build():pwait()
 blink.setup({
     keymap = {
+        ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
         ['<Tab>'] = { 'accept', 'fallback' },
+    },
+    signature = {
+        enabled = true
     },
 })
 
@@ -157,26 +161,46 @@ vim.keymap.set("n", "<leader>sq", function()
     vim.diagnostic.setqflist({ open = false }); snacks.picker.qflist()
 end, { desc = "Quickfix List" })
 
+-- Move selected lines up and down visually
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move text down" })
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move text up" })
+
+-- Keep cursor centered while jumping through files
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
+vim.keymap.set("n", "n", "nzzzv", { desc = "Next search match centered" })
+vim.keymap.set("n", "N", "Nzzzv", { desc = "Prev search match centered" })
+
+-- Window navigation
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
+
 -- ╔══════════════════════════════════════╗
 -- ║                 OPT                  ║
 -- ╚══════════════════════════════════════╝
-vim.o.confirm = true
+vim.opt.confirm        = true
 
-vim.opt.expandtab   = true  -- use spaces instead of tabs
-vim.opt.tabstop     = 4     -- a tab is x spaces
-vim.opt.shiftwidth  = 4     -- indent is x spaces
-vim.opt.softtabstop = 4     -- tab key inserts x spaces
+vim.opt.expandtab      = true -- use spaces instead of tabs
+vim.opt.tabstop        = 4   -- a tab is x spaces
+vim.opt.shiftwidth     = 4   -- indent is x spaces
+vim.opt.softtabstop    = 4   -- tab key inserts x spaces
 
-vim.o.number = true
-vim.o.relativenumber = true
+vim.opt.number         = true
+vim.opt.relativenumber = true
 
-vim.o.cursorline = true
-vim.o.cursorlineopt = "both"
+vim.opt.cursorline     = true
+vim.opt.cursorlineopt  = "both"
 
-vim.o.signcolumn = "yes:1"
+vim.opt.signcolumn     = "yes:1"
 
-vim.o.undodir = "~/.local/state/nvim/undo"
-vim.o.undofile = true
+vim.opt.undodir        = "~/.local/state/nvim/undo"
+vim.opt.undofile       = true
 
-vim.opt.termguicolors = true
-vim.opt.encoding = "utf-8"
+vim.opt.termguicolors  = true
+vim.opt.encoding       = "utf-8"
+
+vim.opt.updatetime     = 250 -- Fast response times for gitsigns and cursor hold events (Default is 4000ms!)
+vim.opt.timeoutlen     = 300 -- Time to wait for a mapped sequence to complete (makes combo mappings feel Snappy)
+vim.opt.smartindent    = true -- Smarter automatic code indentation matching your language blocks

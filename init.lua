@@ -73,7 +73,11 @@ flash.setup({
 -- ╔══════════════════════════════════════╗
 -- ║                MASON                 ║
 -- ╚══════════════════════════════════════╝
-require("mason").setup({})
+require("mason").setup({
+    firewall = {
+        enabled = true,
+    },
+})
 require("mason-lspconfig").setup({
     ensure_installed = {
         "lua_ls",
@@ -183,9 +187,9 @@ vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
 vim.opt.confirm        = true
 
 vim.opt.expandtab      = true -- use spaces instead of tabs
-vim.opt.tabstop        = 4   -- a tab is x spaces
-vim.opt.shiftwidth     = 4   -- indent is x spaces
-vim.opt.softtabstop    = 4   -- tab key inserts x spaces
+vim.opt.tabstop        = 4    -- a tab is x spaces
+vim.opt.shiftwidth     = 4    -- indent is x spaces
+vim.opt.softtabstop    = 4    -- tab key inserts x spaces
 
 vim.opt.number         = true
 vim.opt.relativenumber = true
@@ -201,6 +205,6 @@ vim.opt.undofile       = true
 vim.opt.termguicolors  = true
 vim.opt.encoding       = "utf-8"
 
-vim.opt.updatetime     = 250 -- Fast response times for gitsigns and cursor hold events (Default is 4000ms!)
-vim.opt.timeoutlen     = 300 -- Time to wait for a mapped sequence to complete (makes combo mappings feel Snappy)
+vim.opt.updatetime     = 250  -- Fast response times for gitsigns and cursor hold events (Default is 4000ms!)
+vim.opt.timeoutlen     = 300  -- Time to wait for a mapped sequence to complete (makes combo mappings feel Snappy)
 vim.opt.smartindent    = true -- Smarter automatic code indentation matching your language blocks

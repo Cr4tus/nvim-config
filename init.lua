@@ -15,21 +15,15 @@ vim.pack.add({
     -- LSPConfig: easy LSP server configurations
     { src = "https://github.com/neovim/nvim-lspconfig", name = "lspconfig" },
 
-    -- Treesitter for syntax/highlighting/parsing
-    -- { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
-
-    -- Mason
+    -- Mason: package manager
     { src = "https://github.com/williamboman/mason.nvim" },
     { src = "https://github.com/williamboman/mason-lspconfig.nvim" },
 
-    -- Completion engine and sources
-    { src = "https://github.com/hrsh7th/nvim-cmp" },     -- main completion plugin
-    { src = "https://github.com/hrsh7th/cmp-nvim-lsp" }, -- LSP source for nvim-cmp
-    { src = "https://github.com/hrsh7th/cmp-buffer" },   -- (opt) buffer words source
-    { src = "https://github.com/hrsh7th/cmp-path" },     -- (opt) filesystem path source
+    -- Blink: faster auto-completion engine
+    { src = "https://github.com/saghen/blink.lib" },
+    { src = "https://github.com/saghen/blink.cmp" },
 
-    -- (Optional) Icons for UI: uncomment if you want file icons in snacks (requires nerd-fonts)
-    -- { src = 'https://github.com/kyazdani42/nvim-web-devicons' },
+    -- Themes: tokyonight
     { src = "https://github.com/folke/tokyonight.nvim" },
 
     -- Git signs
@@ -60,7 +54,6 @@ snacks.setup({
             }
         }
     },
-    -- indent   = {},
     terminal = {},
     words    = {},
 })
@@ -92,26 +85,14 @@ require("mason-lspconfig").setup({
 })
 
 -- ╔══════════════════════════════════════╗
--- ║                 CMP                  ║
+-- ║              BLINK CMP               ║
 -- ╚══════════════════════════════════════╝
-local cmp = require('cmp')
-cmp.setup({
-    -- snippet = {
-    --   expand = function(args)
-    --     -- If using a snippet engine, expand here.
-    --     -- With no snippet engine, we do nothing.
-    --   end,
-    -- },
-    mapping = cmp.mapping.preset.insert({
-        ['<C-Space>'] = cmp.mapping.complete(),
-        ['<CR>'] = cmp.mapping.confirm({ select = true }),
-        ['<C-e>'] = cmp.mapping.abort(),
-    }),
-    sources = cmp.config.sources({
-        { name = 'nvim_lsp' },
-        { name = 'buffer' },
-        { name = 'path' },
-    }),
+local blink = require('blink.cmp')
+blink.build():pwait()
+blink.setup({
+    keymap = {
+        ['<Tab>'] = { 'accept', 'fallback' },
+    },
 })
 
 -- ╔══════════════════════════════════════╗
@@ -120,10 +101,10 @@ cmp.setup({
 vim.lsp.config("lua_ls", {
     settings = {
         Lua = {
-            runtime = { version = "LuaJIT" },
+            runtime     = { version = "LuaJIT" },
             diagnostics = { globals = { "vim", "require" } },
-            workspace = { library = vim.api.nvim_get_runtime_file("", true) },
-            telemetry = { enable = false },
+            workspace   = { library = vim.api.nvim_get_runtime_file("", true) },
+            telemetry   = { enable = false },
         },
     },
 })
@@ -181,10 +162,10 @@ end, { desc = "Quickfix List" })
 -- ╚══════════════════════════════════════╝
 vim.o.confirm = true
 
-vim.opt.expandtab = true -- use spaces instead of tabs
-vim.opt.tabstop = 4      -- a tab is 4 spaces
-vim.opt.shiftwidth = 4   -- indent is 4 spaces
-vim.opt.softtabstop = 4  -- tab key inserts 4 spaces
+vim.opt.expandtab   = true  -- use spaces instead of tabs
+vim.opt.tabstop     = 4     -- a tab is x spaces
+vim.opt.shiftwidth  = 4     -- indent is x spaces
+vim.opt.softtabstop = 4     -- tab key inserts x spaces
 
 vim.o.number = true
 vim.o.relativenumber = true
